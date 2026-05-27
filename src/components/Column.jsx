@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { updateCard, updateColumn, deleteColumn } from '../firebase/firestore'
+import { updateCard, updateColumn } from '../firebase/firestore'
 import Card from './Card'
 import CardModal from './CardModal'
 
@@ -15,9 +15,18 @@ export default function Column({ column, cards }) {
   async function handleDrop(e) {
     e.preventDefault()
     const cardId = e.dataTransfer.getData('cardId')
-    if (cardId) {
-      await updateCard(cardId, { columnId: column.id })
+    if (!cardId) return
+
+    const update = { columnId: column.id }
+
+    if (column.title === 'Done') {
+      const card = cards.find((c) => c.id === cardId)
+      if (!card?.dueDate) {
+        update.dueDate = new Date().toISOString().slice(0, 10)
+      }
     }
+
+    await updateCard(cardId, update)
   }
 
   async function handleTitleSave() {
@@ -25,13 +34,6 @@ export default function Column({ column, cards }) {
       await updateColumn(column.id, { title: titleInput.trim() })
     }
     setEditingTitle(false)
-  }
-
-  async function handleDeleteColumn() {
-    if (confirm(`"${column.title}" 컬럼을 삭제할까요? 카드도 함께 삭제됩니다.`)) {
-      await Promise.all(cards.map((c) => import('../firebase/firestore').then(({ deleteCard }) => deleteCard(c.id))))
-      await deleteColumn(column.id)
-    }
   }
 
   return (
@@ -50,9 +52,6 @@ export default function Column({ column, cards }) {
           <h2 onDoubleClick={() => setEditingTitle(true)}>{column.title}</h2>
         )}
         <span className="card-count">{cards.length}</span>
-        <button className="column-delete" onClick={handleDeleteColumn} title="컬럼 삭제">
-          ×
-        </button>
       </div>
 
       <div className="column-cards">

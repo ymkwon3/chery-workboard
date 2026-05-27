@@ -60,6 +60,7 @@ export default function Card({ card }) {
         {card.description && <p className="card-desc">{card.description}</p>}
         <div className="card-meta">
           {card.assignee && <span className="card-assignee">{card.assignee}</span>}
+          {card.startDate && <span className="card-start">{card.startDate}</span>}
           {card.dueDate && <span className="card-due">{card.dueDate}</span>}
         </div>
         {card.tags?.length > 0 && (

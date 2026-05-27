@@ -51,12 +51,13 @@ body {
 .clear-filter-btn:hover { background: #4f46e5; }
 
 /* Board */
-main { flex: 1; overflow-x: auto; padding: 1.5rem; }
+main { flex: 1; overflow: hidden; padding: 1.5rem; display: flex; flex-direction: column; }
 
 .board {
   display: flex;
   gap: 1rem;
-  height: 100%;
+  flex: 1;
+  overflow-x: auto;
   align-items: flex-start;
 }
 
@@ -71,6 +72,7 @@ main { flex: 1; overflow-x: auto; padding: 1.5rem; }
   flex-direction: column;
   gap: 0.5rem;
   box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  height: 100%;
 }
 
 .column-header {
@@ -108,7 +110,14 @@ main { flex: 1; overflow-x: auto; padding: 1.5rem; }
 }
 .column-delete:hover { color: #ef4444; }
 
-.column-cards { display: flex; flex-direction: column; gap: 0.5rem; min-height: 4px; }
+.column-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-height: 4px;
+  overflow-y: auto;
+  flex: 1;
+}
 
 .add-card-btn {
   width: 100%;
@@ -177,11 +186,12 @@ main { flex: 1; overflow-x: auto; padding: 1.5rem; }
 .card-archive svg, .card-delete svg { width: 13px; height: 13px; pointer-events: none; }
 
 .card-title { font-size: 0.875rem; font-weight: 600; margin-bottom: 0.25rem; }
-.card-desc { font-size: 0.8rem; color: #64748b; margin-bottom: 0.4rem; white-space: pre-wrap; }
+.card-desc { font-size: 0.8rem; color: #64748b; margin-bottom: 0.4rem; white-space: pre-wrap; overflow-wrap: break-word; word-break: break-word; }
 
 .card-meta { display: flex; gap: 0.5rem; font-size: 0.75rem; color: #94a3b8; margin-bottom: 0.3rem; }
 .card-assignee::before { content: '👤 '; }
-.card-due::before { content: '📅 '; }
+.card-start::before { content: '▶ '; }
+.card-due::before { content: '~ '; }
 
 .card-tags { display: flex; flex-wrap: wrap; gap: 0.3rem; }
 .tag {
@@ -306,6 +316,9 @@ main { flex: 1; overflow-x: auto; padding: 1.5rem; }
 .modal input:focus,
 .modal textarea:focus,
 .modal select:focus { border-color: #6366f1; }
+
+.form-row { display: flex; gap: 0.75rem; }
+.form-row label { flex: 1; }
 
 .modal-actions { display: flex; justify-content: flex-end; gap: 0.5rem; margin-top: 0.5rem; }
 .modal-actions button {

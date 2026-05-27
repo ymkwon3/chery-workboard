@@ -3,12 +3,17 @@ import { addCard, updateCard } from '../firebase/firestore'
 
 const PRIORITIES = ['높음', '중간', '낮음']
 
+function today() {
+  return new Date().toISOString().slice(0, 10)
+}
+
 export default function CardModal({ card, columnId, onClose }) {
   const isEdit = Boolean(card)
   const [form, setForm] = useState({
     title: '',
     description: '',
-    assignee: '',
+    assignee: '권영민',
+    startDate: today(),
     dueDate: '',
     priority: '중간',
     tags: '',
@@ -19,7 +24,8 @@ export default function CardModal({ card, columnId, onClose }) {
       setForm({
         title: card.title || '',
         description: card.description || '',
-        assignee: card.assignee || '',
+        assignee: card.assignee || '권영민',
+        startDate: card.startDate || today(),
         dueDate: card.dueDate || '',
         priority: card.priority || '중간',
         tags: (card.tags || []).join(', '),
@@ -65,10 +71,16 @@ export default function CardModal({ card, columnId, onClose }) {
             담당자
             <input name="assignee" value={form.assignee} onChange={handleChange} />
           </label>
-          <label>
-            마감일
-            <input name="dueDate" type="date" value={form.dueDate} onChange={handleChange} />
-          </label>
+          <div className="form-row">
+            <label>
+              시작일
+              <input name="startDate" type="date" value={form.startDate} onChange={handleChange} />
+            </label>
+            <label>
+              마감일
+              <input name="dueDate" type="date" value={form.dueDate} onChange={handleChange} />
+            </label>
+          </div>
           <label>
             우선순위
             <select name="priority" value={form.priority} onChange={handleChange}>
